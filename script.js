@@ -174,6 +174,9 @@
         '</div>' +
       '</article>';
     }).join('');
+
+    /* новая категория — новый каскад появления (первый рендер отдаём наблюдателю) */
+    if (menuGrid.classList.contains('is-shown')) replayCascade(menuGrid);
   }
 
   if (menuGrid) {
@@ -473,7 +476,12 @@
 
   function copySilently(text) {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        /* без .catch отказ буфера обмена (нет фокуса, нет разрешения) даёт
+           необработанный rejection в консоли — молча гасим */
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.catch) p.catch(function () {});
+      }
     } catch (e) {}
   }
 
@@ -534,19 +542,103 @@
   }
 
   /* ---------- появление блоков ---------- */
+  var revealEls = $$('.reveal, .reveal--fade, .reveal--left, .reveal--right, .reveal--zoom');
+  var revealImgs = $$('.reveal-img');
+  var cascadeEls = $$('.grid-cascade');
+
+  function showAllReveals() {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    revealImgs.forEach(function (img) { img.classList.add('is-loaded'); });
+    cascadeEls.forEach(markCascade);
+  }
+
+  /* Блок считается видимым, если пересекается с вьюпортом (с тем же отступом
+     снизу, что и у наблюдателя). Нужен для блоков, которые проскочили экран
+     между кадрами: при прыжке по якорю или быстрой прокрутке IO о них молчит. */
+  function revealIfVisible() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    revealEls.forEach(function (el) {
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh - 40) markIn(el);
+    });
+    cascadeEls.forEach(function (el) {
+      if (el.classList.contains('is-shown')) return;
+      var r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh - 40) markCascade(el);
+    });
+  }
+
+  /* каскад: проставляем --i детям и включаем их появление */
+  function markCascade(el) {
+    if (!el || !el.classList.contains('grid-cascade')) return;
+    Array.prototype.forEach.call(el.children, function (child, i) {
+      child.style.setProperty('--i', i);
+    });
+    el.classList.add('is-shown');
+  }
+
+  function replayCascade(el) {
+    if (!el || !el.classList.contains('grid-cascade')) return;
+    el.classList.remove('is-shown');
+    Array.prototype.forEach.call(el.children, function (child, i) {
+      child.style.setProperty('--i', i);
+    });
+    /* перезапуск переходов: сначала прозрачные, затем в кадре — видимые */
+    void el.offsetWidth;
+    requestAnimationFrame(function () { el.classList.add('is-shown'); });
+  }
+
+  function markIn(el) {
+    el.classList.add('is-in');
+    markCascade(el);
+  }
+
+  /* картинки проявляются по загрузке; если картинка уже в кэше — сразу */
+  function revealImage(img) {
+    img.classList.add('is-loaded');
+  }
+  function watchImage(img) {
+    if (!img || img.classList.contains('is-loaded')) return;
+    if (img.complete) {
+      img.classList.add('is-loaded');
+      return;
+    }
+    img.addEventListener('load', function () { img.classList.add('is-loaded'); }, { once: true });
+    img.addEventListener('error', function () { img.classList.add('is-loaded'); }, { once: true });
+    /* страховка: если событие load прошло до подписки или картинка «зависла» */
+    setTimeout(function () { img.classList.add('is-loaded'); }, 2500);
+  }
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
+          markIn(entry.target);
           io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    $$('.reveal').forEach(function (el) { io.observe(el); });
+
+    revealEls.forEach(function (el) { io.observe(el); });
+    cascadeEls.forEach(function (el) { io.observe(el); });
+
+    window.addEventListener('scroll', revealIfVisible, { passive: true });
+    window.addEventListener('resize', revealIfVisible, { passive: true });
+    window.addEventListener('load', revealIfVisible);
+    revealIfVisible();
+
+    /* Сообщаем inline-скрипту из <head>, что анимация работает: он отменяет
+       аварийное снятие класса .js-reveal. */
+    document.documentElement.setAttribute('data-reveal-ready', '');
   } else {
-    $$('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+    document.documentElement.classList.remove('js-reveal');
+    showAllReveals();
   }
+
+  revealImgs.forEach(watchImage);
+  /* картинки, которые уже отрисованы к этому моменту */
+  revealImgs.forEach(function (img) { if (img.complete) revealImage(img); });
 
   /* ---------- тост ---------- */
   var toastEl;

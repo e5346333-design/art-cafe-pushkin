@@ -1,0 +1,51 @@
+/* =========================================================
+   НОВОГОДНИЙ СЛОЙ (декоративный, необязательный)
+   ---------------------------------------------------------
+   Показывается с 1 декабря по 15 января: дату проверяет newyear.js
+   и после 15 января просто не активирует слой — все правила ниже
+   привязаны к классу .ny или к элементам, которые создаёт скрипт,
+   поэтому без него они ничего не делают.
+   Удалить насовсем: строку <link ... newyear.css>, строку
+   <script ... newyear.js>, файлы newyear.css и newyear.js.
+   ========================================================= */
+
+/* снег на весь экран; ниже шапки, выше контента, не перехватывает клики */
+.ny-snow{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:55;pointer-events:none;display:block;
+}
+
+/* крупная золотая снежинка в первом экране */
+.ny-flake{
+  position:absolute;right:clamp(12px,6vw,96px);top:clamp(150px,26vh,300px);
+  width:clamp(58px,7.5vw,104px);z-index:1;pointer-events:none;
+  color:var(--gold-light);opacity:.28;
+  animation:nySpin 110s linear infinite;
+}
+.ny-flake svg{width:100%;height:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 14px rgba(226,195,131,.35))}
+
+@keyframes nySpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* морозная дымка по низу первого экрана */
+.ny .hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:44%;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(130% 100% at 18% 132%,rgba(173,216,240,.22),rgba(173,216,240,0) 62%),
+    radial-gradient(120% 100% at 82% 136%,rgba(226,195,131,.16),rgba(226,195,131,0) 60%);
+}
+
+/* подпись в подвале */
+.ny-note{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--gold-light);opacity:.9;letter-spacing:.06em;
+}
+.ny-note svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;flex-shrink:0}
+
+@media (prefers-reduced-motion:reduce){
+  .ny-flake{animation:none}
+}
+
+/* на узких экранах первый экран занят текстом — снежинку убираем */
+@media (max-width:760px){
+  .ny-flake{display:none}
+}

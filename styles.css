@@ -15,6 +15,7 @@
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
   --ease:cubic-bezier(.3,.7,.3,1);
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -112,8 +113,8 @@ svg{width:20px;height:20px;fill:currentColor}
 .header:not(.is-stuck) .burger{border-color:rgba(255,255,255,.4);color:#fff}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:132px 0 0}
-.hero__bg{position:absolute;inset:0;z-index:0}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:132px 0 0;background:#140609}
+.hero__bg{position:absolute;inset:0;z-index:0;background:#140609}
 .hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:brightness(.62) saturate(.92)}
 .hero__veil{
   position:absolute;inset:0;z-index:1;
@@ -228,7 +229,7 @@ svg{width:20px;height:20px;fill:currentColor}
   background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.82);
 }
 .delivery__card{border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.04)}
-.delivery__card img{width:100%;height:240px;object-fit:cover;filter:saturate(.95)}
+.delivery__card img{width:100%;height:240px;object-fit:cover;filter:saturate(.95);transform-origin:center}
 .delivery__card-body{padding:26px 24px}
 .delivery__card-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:12px}
 .delivery__card-title{font-family:var(--serif);font-size:22px;line-height:1.3;margin-bottom:10px;font-weight:500}
@@ -239,8 +240,8 @@ svg{width:20px;height:20px;fill:currentColor}
 
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,70px);align-items:center}
-.about__media{position:relative}
-.about__media img{border-radius:var(--radius);width:100%;height:clamp(360px,46vw,540px);object-fit:cover;border:1px solid var(--line)}
+.about__media{position:relative;overflow:hidden}
+.about__media img{border-radius:var(--radius);width:100%;height:clamp(360px,46vw,540px);object-fit:cover;border:1px solid var(--line);transform-origin:center}
 .about__media-note{
   position:absolute;bottom:0;left:0;background:var(--cream);border:1px solid var(--line);border-left:0;border-bottom:0;
   border-radius:0;padding:16px 22px 16px 20px;display:grid;gap:3px;
@@ -424,10 +425,72 @@ svg{width:20px;height:20px;fill:currentColor}
 }
 .toast__action:hover{color:#fff;border-bottom-color:#fff}
 
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-.reveal.is-in{opacity:1;transform:none}
-.no-js .reveal{opacity:1;transform:none}
+/* ---------- reveal ----------
+   Блоки прячем только при классе .js-reveal. Его ставит inline-скрипт в <head>
+   до первой отрисовки, а снимает аварийный таймер, если script.js не успел
+   инициализироваться (файл не загрузился, упал с ошибкой, отключён). Так
+   контент никогда не остаётся невидимым.
+
+   Появление: снизу вверх по умолчанию, плюс варианты по направлению.
+   Задержку можно задать через --reveal-delay (см. .hero__inner ниже), чтобы
+   первый экран собирался каскадом, а не одним рывком. */
+.js-reveal .reveal,
+.js-reveal .reveal--fade,
+.js-reveal .reveal--left,
+.js-reveal .reveal--right,
+.js-reveal .reveal--zoom{
+  opacity:0;
+  transition:opacity .8s var(--ease-soft),transform .9s var(--ease-soft);
+  transition-delay:var(--reveal-delay,0ms);
+  backface-visibility:hidden;
+}
+.js-reveal .reveal{transform:translate3d(0,26px,0)}
+.js-reveal .reveal--fade{transform:none}
+.js-reveal .reveal--left{transform:translate3d(-30px,0,0)}
+.js-reveal .reveal--right{transform:translate3d(30px,0,0)}
+.js-reveal .reveal--zoom{transform:translate3d(0,20px,0) scale(.972)}
+
+.js-reveal .reveal.is-in,
+.js-reveal .reveal--fade.is-in,
+.js-reveal .reveal--left.is-in,
+.js-reveal .reveal--right.is-in,
+.js-reveal .reveal--zoom.is-in{
+  opacity:1;
+  transform:none;
+}
+
+/* картинки: мягкое проявление + лёгкий наплыв камеры */
+.js-reveal .reveal-img{
+  opacity:0;
+  transform:scale(1.06);
+  transition:opacity 1.1s var(--ease-soft),transform 1.7s var(--ease-soft);
+}
+.js-reveal .reveal-img.is-loaded{opacity:1;transform:none}
+
+/* каскад карточек (меню, отзывы): задержка растёт по индексу --i */
+.js-reveal .grid-cascade > *{
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .6s var(--ease-soft),transform .7s var(--ease-soft);
+  transition-delay:calc(var(--i,0) * 55ms);
+}
+.js-reveal .grid-cascade.is-shown > *{opacity:1;transform:none}
+
+.no-js .reveal,
+.no-js .reveal--fade,
+.no-js .reveal--left,
+.no-js .reveal--right,
+.no-js .reveal--zoom,
+.no-js .reveal-img,
+.no-js .grid-cascade > *{opacity:1;transform:none}
+
+/* первый экран: ступеньки по порядку, картинка-фон чуть раньше текста */
+.hero__inner > .reveal:nth-child(1){--reveal-delay:60ms}
+.hero__inner > .reveal:nth-child(2){--reveal-delay:150ms}
+.hero__inner > .reveal:nth-child(3){--reveal-delay:250ms}
+.hero__inner > .reveal:nth-child(4){--reveal-delay:340ms}
+.hero__inner > .reveal:nth-child(5){--reveal-delay:430ms}
+.hero__facts{--reveal-delay:120ms}
 
 /* ---------- responsive ---------- */
 @media (max-width:1024px){
@@ -484,6 +547,12 @@ svg{width:20px;height:20px;fill:currentColor}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  .reveal{opacity:1;transform:none}
+  .js-reveal .reveal,
+  .js-reveal .reveal--fade,
+  .js-reveal .reveal--left,
+  .js-reveal .reveal--right,
+  .js-reveal .reveal--zoom,
+  .js-reveal .reveal-img,
+  .js-reveal .grid-cascade > *{opacity:1;transform:none;transition-delay:0ms !important}
 }
 

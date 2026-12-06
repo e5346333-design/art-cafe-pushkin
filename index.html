@@ -2,7 +2,16 @@
 <html lang="ru" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.remove('no-js');</script>
+<script>
+  document.documentElement.classList.remove('no-js');
+  /* Анимация появления: прячем .reveal только если JS действительно работает.
+     Если script.js не загрузится за 4 с, класс снимается и контент виден. */
+  document.documentElement.classList.add('js-reveal');
+  setTimeout(function () {
+    var root = document.documentElement;
+    if (!root.hasAttribute('data-reveal-ready')) root.classList.remove('js-reveal');
+  }, 4000);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Арт-кафе «Пушкин» — Варениковская · доставка и бронирование столов</title>
 <meta name="description" content="Арт-кафе «Пушкин» в станице Варениковской: пицца, роллы, бургеры, домашние десерты и облепиховый чай. Рейтинг 4,5 на Яндекс.Картах. Онлайн-заказ, доставка и бронирование столов. Красная ул., 53 · +7 (918) 186-67-87">
@@ -20,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<!-- Новогодний слой (необязательно). Удалить эту строку, строку с newyear.js и оба файла. -->
+<link rel="stylesheet" href="newyear.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -61,7 +72,7 @@
 
 <section class="hero" id="top">
   <div class="hero__bg">
-    <img src="assets/hall.jpg" width="894" height="1280" alt="Зал арт-кафе «Пушкин»: бордовые диваны и роспись на стенах" fetchpriority="high">
+    <img class="reveal-img" src="assets/hall.jpg" width="894" height="1280" alt="Зал арт-кафе «Пушкин»: бордовые диваны и роспись на стенах" fetchpriority="high">
   </div>
   <div class="hero__veil"></div>
 
@@ -91,7 +102,7 @@
     </div>
   </div>
 
-  <div class="hero__facts">
+  <div class="hero__facts reveal reveal--fade">
     <div class="container hero__facts-inner">
       <div class="fact"><span class="fact__k">Кухня</span><span class="fact__v">Пицца · роллы · бургеры</span></div>
       <div class="fact"><span class="fact__k">Средний счёт</span><span class="fact__v">1000–1500 ₽</span></div>
@@ -123,7 +134,7 @@
       <button class="menu-tab" role="tab" aria-selected="false" data-cat="drinks">Напитки</button>
     </div>
 
-    <div class="menu-grid" id="menuGrid"></div>
+    <div class="menu-grid grid-cascade" id="menuGrid"></div>
 
     <p class="menu-note reveal">
       Средний счёт — 1000–1500 ₽. Наличие и состав блюд уточняйте у администратора:
@@ -135,7 +146,7 @@
 <!-- ================= DELIVERY ================= -->
 <section class="section section--delivery" id="delivery">
   <div class="container delivery">
-    <div class="delivery__text reveal">
+    <div class="delivery__text reveal reveal--left">
       <p class="section__eyebrow section__eyebrow--light">Доставка и самовывоз</p>
       <h2 class="section__title section__title--light">Горячее — к вашему столу</h2>
       <p class="delivery__lead">
@@ -157,8 +168,8 @@
       </div>
     </div>
 
-    <div class="delivery__card reveal">
-      <img src="assets/coffee.jpg" width="375" height="500" alt="Капучино с рисунком на молоке и декор на столике арт-кафе «Пушкин»" loading="lazy">
+    <div class="delivery__card reveal reveal--right">
+      <img class="reveal-img" src="assets/coffee.jpg" width="375" height="500" alt="Капучино с рисунком на молоке и декор на столике арт-кафе «Пушкин»" loading="lazy">
       <div class="delivery__card-body">
         <p class="delivery__card-kicker">Самовывоз</p>
         <p class="delivery__card-title">−10% на первый заказ с сайта</p>
@@ -172,8 +183,8 @@
 <!-- ================= ABOUT ================= -->
 <section class="section" id="about">
   <div class="container about">
-    <div class="about__media reveal">
-      <img src="assets/hall.jpg" alt="Интерьер арт-кафе «Пушкин»: роспись с Пушкиным и дамой на белой стене" loading="lazy">
+    <div class="about__media reveal reveal--left">
+      <img class="reveal-img" src="assets/hall.jpg" alt="Интерьер арт-кафе «Пушкин»: роспись с Пушкиным и дамой на белой стене" loading="lazy">
       <div class="about__media-note">
         <span>Атмосфера</span>
         <b>98%</b>
@@ -181,7 +192,7 @@
       </div>
     </div>
 
-    <div class="about__text reveal">
+    <div class="about__text reveal reveal--right">
       <p class="section__eyebrow">О кафе</p>
       <h2 class="section__title">Кафе-ресторан с характером</h2>
       <p>
@@ -226,7 +237,7 @@
       </p>
     </header>
 
-    <div class="reviews" id="reviewsGrid"></div>
+    <div class="reviews grid-cascade" id="reviewsGrid"></div>
 
     <div class="reviews__more reveal">
       <a class="btn btn--outline" href="https://yandex.ru/maps/org/pushkin/103252641300/reviews/" target="_blank" rel="noopener">
@@ -287,7 +298,7 @@
       </div>
     </div>
 
-    <div class="contacts__map reveal">
+    <div class="contacts__map reveal reveal--right">
       <iframe
         title="Арт-кафе «Пушкин» на карте — Красная 53, станица Варениковская"
         src="https://yandex.ru/map-widget/v1/?ll=37.641807%2C45.124471&amp;z=17&amp;pt=37.641807,45.124471,pm2rdm"
@@ -430,6 +441,8 @@
 </div>
 
 <script src="script.js"></script>
+<!-- Новогодний слой: снег, снежинка, подпись. Удаляется одной строкой. -->
+<script src="newyear.js"></script>
 </body>
 </html>
 

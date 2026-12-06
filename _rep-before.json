@@ -1,0 +1,761 @@
+﻿{
+ "url": "file:///C:/Users/e5346/pushkin-site/index.html",
+ "atTop": {
+  "vh": 805,
+  "scrollY": 0,
+  "imgs": [
+   {
+    "src": "assets/hall.jpg",
+    "complete": true,
+    "natW": 894
+   },
+   {
+    "src": "assets/coffee.jpg",
+    "complete": true,
+    "natW": 375
+   },
+   {
+    "src": "assets/hall.jpg",
+    "complete": false,
+    "natW": 894
+   }
+  ],
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": false,
+    "op": "0"
+   }
+  ]
+ },
+ "topShot": "_before-top.png",
+ "afterAbout": {
+  "scrollY": 2543,
+  "frames": [
+   [
+    0,
+    "0",
+    0
+   ],
+   [
+    1,
+    "0",
+    0
+   ],
+   [
+    13,
+    "0",
+    1
+   ],
+   [
+    25,
+    "0.0604228",
+    1
+   ],
+   [
+    40,
+    "0.122447",
+    1
+   ],
+   [
+    57,
+    "0.18563",
+    1
+   ],
+   [
+    74,
+    "0.249636",
+    1
+   ],
+   [
+    90,
+    "0.313566",
+    1
+   ],
+   [
+    107,
+    "0.377107",
+    1
+   ],
+   [
+    125,
+    "0.43975",
+    1
+   ],
+   [
+    141,
+    "0.500099",
+    1
+   ],
+   [
+    157,
+    "0.557157",
+    1
+   ],
+   [
+    174,
+    "0.609787",
+    1
+   ],
+   [
+    191,
+    "0.658076",
+    1
+   ],
+   [
+    207,
+    "0.701475",
+    1
+   ],
+   [
+    224,
+    "0.739838",
+    1
+   ],
+   [
+    242,
+    "0.773907",
+    1
+   ],
+   [
+    257,
+    "0.803833",
+    1
+   ],
+   [
+    274,
+    "0.829912",
+    1
+   ],
+   [
+    291,
+    "0.852892",
+    1
+   ],
+   [
+    307,
+    "0.873014",
+    1
+   ],
+   [
+    324,
+    "0.890642",
+    1
+   ],
+   [
+    341,
+    "0.906008",
+    1
+   ],
+   [
+    357,
+    "0.919572",
+    1
+   ],
+   [
+    374,
+    "0.931405",
+    1
+   ],
+   [
+    391,
+    "0.941853",
+    1
+   ],
+   [
+    407,
+    "0.951011",
+    1
+   ],
+   [
+    424,
+    "0.958984",
+    1
+   ],
+   [
+    440,
+    "0.965995",
+    1
+   ],
+   [
+    457,
+    "0.972068",
+    1
+   ],
+   [
+    474,
+    "0.977402",
+    1
+   ],
+   [
+    491,
+    "0.98195",
+    1
+   ],
+   [
+    507,
+    "0.985851",
+    1
+   ],
+   [
+    525,
+    "0.989185",
+    1
+   ],
+   [
+    541,
+    "0.991983",
+    1
+   ],
+   [
+    557,
+    "0.99428",
+    1
+   ],
+   [
+    574,
+    "0.996157",
+    1
+   ],
+   [
+    591,
+    "0.997607",
+    1
+   ],
+   [
+    607,
+    "0.998688",
+    1
+   ],
+   [
+    625,
+    "0.999433",
+    1
+   ],
+   [
+    640,
+    "0.999862",
+    1
+   ],
+   [
+    657,
+    "1",
+    1
+   ],
+   [
+    674,
+    "1",
+    1
+   ],
+   [
+    691,
+    "1",
+    1
+   ],
+   [
+    707,
+    "1",
+    1
+   ],
+   [
+    724,
+    "1",
+    1
+   ],
+   [
+    741,
+    "1",
+    1
+   ],
+   [
+    757,
+    "1",
+    1
+   ],
+   [
+    775,
+    "1",
+    1
+   ],
+   [
+    792,
+    "1",
+    1
+   ],
+   [
+    807,
+    "1",
+    1
+   ],
+   [
+    824,
+    "1",
+    1
+   ],
+   [
+    841,
+    "1",
+    1
+   ],
+   [
+    858,
+    "1",
+    1
+   ],
+   [
+    874,
+    "1",
+    1
+   ],
+   [
+    891,
+    "1",
+    1
+   ],
+   [
+    907,
+    "1",
+    1
+   ],
+   [
+    924,
+    "1",
+    1
+   ],
+   [
+    941,
+    "1",
+    1
+   ],
+   [
+    957,
+    "1",
+    1
+   ],
+   [
+    975,
+    "1",
+    1
+   ],
+   [
+    990,
+    "1",
+    1
+   ],
+   [
+    1008,
+    "1",
+    1
+   ],
+   [
+    1025,
+    "1",
+    1
+   ],
+   [
+    1040,
+    "1",
+    1
+   ],
+   [
+    1057,
+    "1",
+    1
+   ],
+   [
+    1074,
+    "1",
+    1
+   ],
+   [
+    1091,
+    "1",
+    1
+   ],
+   [
+    1108,
+    "1",
+    1
+   ],
+   [
+    1125,
+    "1",
+    1
+   ],
+   [
+    1142,
+    "1",
+    1
+   ],
+   [
+    1158,
+    "1",
+    1
+   ],
+   [
+    1174,
+    "1",
+    1
+   ],
+   [
+    1191,
+    "1",
+    1
+   ],
+   [
+    1208,
+    "1",
+    1
+   ],
+   [
+    1224,
+    "1",
+    1
+   ],
+   [
+    1241,
+    "1",
+    1
+   ],
+   [
+    1258,
+    "1",
+    1
+   ],
+   [
+    1274,
+    "1",
+    1
+   ],
+   [
+    1290,
+    "1",
+    1
+   ],
+   [
+    1308,
+    "1",
+    1
+   ],
+   [
+    1324,
+    "1",
+    1
+   ],
+   [
+    1340,
+    "1",
+    1
+   ],
+   [
+    1358,
+    "1",
+    1
+   ],
+   [
+    1375,
+    "1",
+    1
+   ],
+   [
+    1391,
+    "1",
+    1
+   ],
+   [
+    1407,
+    "1",
+    1
+   ],
+   [
+    1424,
+    "1",
+    1
+   ],
+   [
+    1442,
+    "1",
+    1
+   ],
+   [
+    1457,
+    "1",
+    1
+   ],
+   [
+    1474,
+    "1",
+    1
+   ],
+   [
+    1492,
+    "1",
+    1
+   ],
+   [
+    1507,
+    "1",
+    1
+   ]
+  ],
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "about__text",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": false,
+    "op": "0"
+   }
+  ]
+ },
+ "aboutShot": "_before-about.png",
+ "afterBottom": {
+  "scrollY": 5344,
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "about__text",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": true,
+    "op": "1"
+   }
+  ]
+ },
+ "bottomShot": "_before-bottom.png"
+}

@@ -1,0 +1,853 @@
+﻿{
+ "url": "file:///C:/Users/e5346/pushkin-site/index.html",
+ "atTop": {
+  "vh": 805,
+  "scrollY": 0,
+  "imgs": [
+   {
+    "src": "assets/hall.jpg",
+    "complete": true,
+    "natW": 894
+   },
+   {
+    "src": "assets/coffee.jpg",
+    "complete": true,
+    "natW": 375
+   },
+   {
+    "src": "assets/hall.jpg",
+    "complete": false,
+    "natW": 894
+   }
+  ],
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": false,
+    "op": "0"
+   }
+  ]
+ },
+ "topShot": "_after-top.png",
+ "afterAbout": {
+  "scrollY": 2543,
+  "frames": [
+   [
+    0,
+    "0",
+    0
+   ],
+   [
+    1,
+    "0",
+    1
+   ],
+   [
+    3,
+    "0",
+    1
+   ],
+   [
+    18,
+    "0.060783",
+    1
+   ],
+   [
+    35,
+    "0.122439",
+    1
+   ],
+   [
+    52,
+    "0.185622",
+    1
+   ],
+   [
+    69,
+    "0.249628",
+    1
+   ],
+   [
+    85,
+    "0.313559",
+    1
+   ],
+   [
+    103,
+    "0.3771",
+    1
+   ],
+   [
+    118,
+    "0.440111",
+    1
+   ],
+   [
+    135,
+    "0.500092",
+    1
+   ],
+   [
+    152,
+    "0.55682",
+    1
+   ],
+   [
+    170,
+    "0.609781",
+    1
+   ],
+   [
+    186,
+    "0.65807",
+    1
+   ],
+   [
+    202,
+    "0.701224",
+    1
+   ],
+   [
+    218,
+    "0.739834",
+    1
+   ],
+   [
+    235,
+    "0.773903",
+    1
+   ],
+   [
+    252,
+    "0.80383",
+    1
+   ],
+   [
+    269,
+    "0.829909",
+    1
+   ],
+   [
+    285,
+    "0.852761",
+    1
+   ],
+   [
+    302,
+    "0.872899",
+    1
+   ],
+   [
+    320,
+    "0.890541",
+    1
+   ],
+   [
+    335,
+    "0.906006",
+    1
+   ],
+   [
+    353,
+    "0.919494",
+    1
+   ],
+   [
+    369,
+    "0.931471",
+    1
+   ],
+   [
+    385,
+    "0.941851",
+    1
+   ],
+   [
+    403,
+    "0.950959",
+    1
+   ],
+   [
+    419,
+    "0.958983",
+    1
+   ],
+   [
+    435,
+    "0.965994",
+    1
+   ],
+   [
+    452,
+    "0.972102",
+    1
+   ],
+   [
+    468,
+    "0.977372",
+    1
+   ],
+   [
+    485,
+    "0.981924",
+    1
+   ],
+   [
+    502,
+    "0.98585",
+    1
+   ],
+   [
+    519,
+    "0.989185",
+    1
+   ],
+   [
+    535,
+    "0.991983",
+    1
+   ],
+   [
+    553,
+    "0.994292",
+    1
+   ],
+   [
+    569,
+    "0.996147",
+    1
+   ],
+   [
+    585,
+    "0.997607",
+    1
+   ],
+   [
+    602,
+    "0.998688",
+    1
+   ],
+   [
+    618,
+    "0.999433",
+    1
+   ],
+   [
+    635,
+    "0.999862",
+    1
+   ],
+   [
+    652,
+    "1",
+    1
+   ],
+   [
+    670,
+    "1",
+    1
+   ],
+   [
+    685,
+    "1",
+    1
+   ],
+   [
+    702,
+    "1",
+    1
+   ],
+   [
+    719,
+    "1",
+    1
+   ],
+   [
+    735,
+    "1",
+    1
+   ],
+   [
+    752,
+    "1",
+    1
+   ],
+   [
+    769,
+    "1",
+    1
+   ],
+   [
+    785,
+    "1",
+    1
+   ],
+   [
+    801,
+    "1",
+    1
+   ],
+   [
+    819,
+    "1",
+    1
+   ],
+   [
+    835,
+    "1",
+    1
+   ],
+   [
+    852,
+    "1",
+    1
+   ],
+   [
+    868,
+    "1",
+    1
+   ],
+   [
+    885,
+    "1",
+    1
+   ],
+   [
+    902,
+    "1",
+    1
+   ],
+   [
+    918,
+    "1",
+    1
+   ],
+   [
+    936,
+    "1",
+    1
+   ],
+   [
+    952,
+    "1",
+    1
+   ],
+   [
+    970,
+    "1",
+    1
+   ],
+   [
+    985,
+    "1",
+    1
+   ],
+   [
+    1002,
+    "1",
+    1
+   ],
+   [
+    1019,
+    "1",
+    1
+   ],
+   [
+    1036,
+    "1",
+    1
+   ],
+   [
+    1052,
+    "1",
+    1
+   ],
+   [
+    1068,
+    "1",
+    1
+   ],
+   [
+    1086,
+    "1",
+    1
+   ],
+   [
+    1102,
+    "1",
+    1
+   ],
+   [
+    1120,
+    "1",
+    1
+   ],
+   [
+    1135,
+    "1",
+    1
+   ],
+   [
+    1152,
+    "1",
+    1
+   ],
+   [
+    1169,
+    "1",
+    1
+   ],
+   [
+    1186,
+    "1",
+    1
+   ],
+   [
+    1202,
+    "1",
+    1
+   ],
+   [
+    1219,
+    "1",
+    1
+   ],
+   [
+    1235,
+    "1",
+    1
+   ],
+   [
+    1253,
+    "1",
+    1
+   ],
+   [
+    1268,
+    "1",
+    1
+   ],
+   [
+    1285,
+    "1",
+    1
+   ],
+   [
+    1302,
+    "1",
+    1
+   ],
+   [
+    1319,
+    "1",
+    1
+   ],
+   [
+    1335,
+    "1",
+    1
+   ],
+   [
+    1351,
+    "1",
+    1
+   ],
+   [
+    1369,
+    "1",
+    1
+   ],
+   [
+    1385,
+    "1",
+    1
+   ],
+   [
+    1402,
+    "1",
+    1
+   ],
+   [
+    1419,
+    "1",
+    1
+   ],
+   [
+    1435,
+    "1",
+    1
+   ],
+   [
+    1451,
+    "1",
+    1
+   ],
+   [
+    1469,
+    "1",
+    1
+   ],
+   [
+    1486,
+    "1",
+    1
+   ],
+   [
+    1502,
+    "1",
+    1
+   ]
+  ],
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "about__text",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": false,
+    "op": "0"
+   }
+  ]
+ },
+ "aboutShot": "_after-about.png",
+ "afterBottom": {
+  "scrollY": 5344,
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "about__text",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": true,
+    "op": "1"
+   }
+  ]
+ },
+ "bottomShot": "_after-bottom.png",
+ "backUp": {
+  "scrollY": 744,
+  "hiddenVisibleBlocks": 0,
+  "reveals": [
+   {
+    "cls": "hero__eyebrow",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__title",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__lead",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__cta",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "hero__rating",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "menu-tabs",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "menu-note",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__text",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "delivery__card",
+    "isIn": false,
+    "op": "0"
+   },
+   {
+    "cls": "about__media",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "about__text",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "section__head",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "reviews__more",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "container booking-cta__inner",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "contacts__info",
+    "isIn": true,
+    "op": "1"
+   },
+   {
+    "cls": "contacts__map",
+    "isIn": true,
+    "op": "1"
+   }
+  ]
+ },
+ "backUpShot": "_after-backup.png"
+}
