@@ -546,6 +546,30 @@
   var revealImgs = $$('.reveal-img');
   var cascadeEls = $$('.grid-cascade');
 
+  /* ---------- подстраховка путей к картинкам ----------
+     На GitHub Pages папку assets иногда загружают не целиком, и фото
+     оказываются в корне рядом с index.html. Тогда путь с папкой отдаёт
+     404 и на месте фото остаётся пустое место. Если картинка не
+     загрузилась, пробуем тот же файл без папки; при рабочей папке assets
+     эта ветка не срабатывает. */
+  function repairImagePath(img) {
+    var src = img.getAttribute('src') || '';
+    if (src.indexOf('assets/') !== 0) return;
+    var fallback = src.slice('assets/'.length);
+    if (img.getAttribute('data-fallback-src') === fallback) return;
+    img.setAttribute('data-fallback-src', fallback);
+    img.setAttribute('src', fallback);
+  }
+
+  function guardImagePath(img) {
+    if (!img) return;
+    /* картинка уже упала до запуска скрипта */
+    if (img.complete && !img.naturalWidth) { repairImagePath(img); return; }
+    img.addEventListener('error', function () { repairImagePath(img); });
+  }
+
+  revealImgs.forEach(guardImagePath);
+
   function showAllReveals() {
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
     revealImgs.forEach(function (img) { img.classList.add('is-loaded'); });
