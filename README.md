@@ -13,8 +13,9 @@
 | `script.js` | Меню, корзина, заказ, бронирование |
 | `newyear.css` | Новогодний слой: стили снега, снежинки, подписи (необязательно) |
 | `newyear.js` | Новогодний слой: сам снег на canvas (необязательно) |
-| `assets/hall.jpg` | Фото зала (первый экран + блок «О кафе») |
+| `assets/hall.jpg` | Фото зала (первый экран) |
 | `assets/coffee.jpg` | Фото капучино (блок «Доставка») |
+| `assets/interior.jpg` | Фото зала (блок «О кафе»); фото со свободной лицензией — Wikimedia Commons, CC0, автор Drew Coffman (Unsplash) |
 | `pushkin-onefile.html` | Необязательно: автономная версия со встроенными картинками и стилями |
 | `tools/build-onefile.ps1` | Пересобирает `pushkin-onefile.html` из `index.html`, `styles.css`, `script.js` и картинок |
 | `.nojekyll` | Отключает обработку Jekyll на GitHub Pages |
