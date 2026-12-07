@@ -13,9 +13,9 @@
 | `script.js` | Меню, корзина, заказ, бронирование |
 | `newyear.css` | Новогодний слой: стили снега, снежинки, подписи (необязательно) |
 | `newyear.js` | Новогодний слой: сам снег на canvas (необязательно) |
-| `assets/hall.jpg` | Фото зала (первый экран) |
-| `assets/coffee.jpg` | Фото капучино (блок «Доставка») |
-| `assets/interior.jpg` | Фото зала (блок «О кафе»); фото со свободной лицензией — Wikimedia Commons, CC0, автор Drew Coffman (Unsplash) |
+| `hall.jpg` | Фото зала (первый экран) |
+| `coffee.jpg` | Фото капучино (блок «Доставка») |
+| `interior.jpg` | Фото зала (блок «О кафе»); фото со свободной лицензией — Wikimedia Commons, CC0, автор Drew Coffman (Unsplash) |
 | `pushkin-onefile.html` | Необязательно: автономная версия со встроенными картинками и стилями |
 | `tools/build-onefile.ps1` | Пересобирает `pushkin-onefile.html` из `index.html`, `styles.css`, `script.js` и картинок |
 | `.nojekyll` | Отключает обработку Jekyll на GitHub Pages |
@@ -29,26 +29,24 @@ powershell -ExecutionPolicy Bypass -File tools/build-onefile.ps1
 
 Запускайте её после правок в `index.html`, `styles.css` или `script.js`, иначе автономная
 версия останется устаревшей. Для публикации на GitHub Pages она не нужна — там достаточно
-`index.html` + `styles.css` + `script.js` + `assets/`.
+`index.html` + `styles.css` + `script.js` + `hall.jpg`, `coffee.jpg`, `interior.jpg`.
 
 ## Если картинки не грузятся
 
-Сайт ждёт фото по путям `assets/hall.jpg` и `assets/coffee.jpg`. На GitHub Pages
-папку `assets` часто загружают отдельными файлами, и они падают в корень — тогда
-`https://<логин>.github.io/<репозиторий>/assets/hall.jpg` отдаёт 404, а страница
-остаётся без фото (пустой тёмный первый экран).
+ Фото лежат в корне сайта, рядом с `index.html`, поэтому адреса короткие:
+`https://<логин>.github.io/<репозиторий>/hall.jpg` (и так же `coffee.jpg`, `interior.jpg`).
+Папка `assets` сайту не нужна — если положить фото в неё, страница их не найдёт.
 
-Проверка: откройте в браузере `.../assets/hall.jpg` и `.../hall.jpg`. Если работает
-только второй адрес — файлы лежат в корне.
+Проверка: откройте в браузере `.../hall.jpg`. Если 404 — файла нет в репозитории
+или он лежит не в корне. Тогда загрузите фото в корень: `Add file` → `Upload files`
+(без создания папок), имена должны быть ровно `hall.jpg`, `coffee.jpg`, `interior.jpg`.
 
-Как исправить (любой вариант):
+Важно: файл с именем `assets` (без расширения) — не папка. GitHub создаёт папку
+только при загрузке файла по её пути или создании файла с `/` в имени.
 
-- **Через сайт GitHub:** `Add file` → `Create new file`, в поле имени напишите
-  `assets/hall.jpg` — GitHub сам создаст папку. Затем загрузите в неё оба фото
-  (`Add file` → `Upload files` → перетащите файлы в открытую папку `assets`).
-  Старые `hall.jpg` и `coffee.jpg` из корня можно удалить.
-- **Запасной вариант:** `script.js` сам подставляет путь без папки, если картинка
-  не загрузилась. Для этого нужно залить обновлённый `script.js`.
+`script.js` страхует на случай переезда: если картинка не загрузилась, он один раз
+пробует тот же файл внутри `assets/`. При обычной раскладке в корне эта ветка
+не срабатывает.
 
 После правок в `index.html`, `styles.css` или `script.js` пересоберите
 `pushkin-onefile.html` (см. команду выше).
@@ -65,7 +63,7 @@ powershell -ExecutionPolicy Bypass -File tools/build-onefile.ps1
 
 ## Что стоит заменить перед публикацией на своём домене
 
-- `og:image` в `index.html` — указать полный адрес картинки (`https://ваш-домен/assets/hall.jpg`),
+- `og:image` в `index.html` — указать полный адрес картинки (`https://ваш-домен/hall.jpg`),
   иначе Telegram и VK не покажут превью.
 - Ссылки на Telegram (`t.me/artcafepushkin`), телефон и адрес — если что-то изменилось.
 

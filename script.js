@@ -547,15 +547,14 @@
   var cascadeEls = $$('.grid-cascade');
 
   /* ---------- подстраховка путей к картинкам ----------
-     На GitHub Pages папку assets иногда загружают не целиком, и фото
-     оказываются в корне рядом с index.html. Тогда путь с папкой отдаёт
-     404 и на месте фото остаётся пустое место. Если картинка не
-     загрузилась, пробуем тот же файл без папки; при рабочей папке assets
-     эта ветка не срабатывает. */
+     Фото лежат в корне сайта, рядом с index.html (hall.jpg, coffee.jpg,
+     interior.jpg). Если когда-нибудь их положат в папку assets, основной
+     путь перестанет находить файл — тогда один раз пробуем тот же файл
+     внутри assets/, чтобы страница не осталась без фото. */
   function repairImagePath(img) {
     var src = img.getAttribute('src') || '';
-    if (src.indexOf('assets/') !== 0) return;
-    var fallback = src.slice('assets/'.length);
+    if (!src || src.indexOf('/') !== -1 || src.indexOf('data:') === 0) return;
+    var fallback = 'assets/' + src;
     if (img.getAttribute('data-fallback-src') === fallback) return;
     img.setAttribute('data-fallback-src', fallback);
     img.setAttribute('src', fallback);
